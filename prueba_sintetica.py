@@ -17,9 +17,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
-from smartwarehouse.sistema import prueba_sintetica, OBJETOS_PRUEBA
-from smartwarehouse.datos_sinteticos import generar_dataset, generar_foto, CATEGORIAS
-from smartwarehouse.vision import segmentar, recortar
+try:  # proyecto organizado en la carpeta smartwarehouse/
+    from smartwarehouse.sistema import prueba_sintetica, OBJETOS_PRUEBA
+    from smartwarehouse.datos_sinteticos import generar_dataset, generar_foto, CATEGORIAS
+    from smartwarehouse.vision import segmentar, recortar
+except ImportError:  # todos los archivos en una sola carpeta
+    from sistema import prueba_sintetica, OBJETOS_PRUEBA
+    from datos_sinteticos import generar_dataset, generar_foto, CATEGORIAS
+    from vision import segmentar, recortar
 
 OUT = "resultados"
 os.makedirs(OUT, exist_ok=True)

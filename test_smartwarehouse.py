@@ -4,13 +4,22 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(AQUI))  # carpeta del proyecto
+sys.path.insert(0, AQUI)                   # por si todo esta en una sola carpeta
 
-from smartwarehouse.datos_sinteticos import generar_foto, generar_dataset, CATEGORIAS
-from smartwarehouse.vision import segmentar, descriptores, ClasificadorKNN, NOMBRES_DESCRIPTORES
-from smartwarehouse.optimizador import (Producto, crear_estanteria, asignacion_optima,
-                                        asignacion_por_llegada, costo_total, cabe)
-from smartwarehouse.sistema import SmartWarehouse, prueba_sintetica
+try:  # proyecto organizado en la carpeta smartwarehouse/
+    from smartwarehouse.datos_sinteticos import generar_foto, generar_dataset, CATEGORIAS
+    from smartwarehouse.vision import segmentar, descriptores, ClasificadorKNN, NOMBRES_DESCRIPTORES
+    from smartwarehouse.optimizador import (Producto, crear_estanteria, asignacion_optima,
+                                            asignacion_por_llegada, costo_total, cabe)
+    from smartwarehouse.sistema import SmartWarehouse, prueba_sintetica
+except ImportError:  # todos los archivos en una sola carpeta
+    from datos_sinteticos import generar_foto, generar_dataset, CATEGORIAS
+    from vision import segmentar, descriptores, ClasificadorKNN, NOMBRES_DESCRIPTORES
+    from optimizador import (Producto, crear_estanteria, asignacion_optima,
+                             asignacion_por_llegada, costo_total, cabe)
+    from sistema import SmartWarehouse, prueba_sintetica
 
 
 def test_1_segmentacion_separa_objeto_del_fondo():

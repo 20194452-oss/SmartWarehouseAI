@@ -13,9 +13,14 @@ from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
-from smartwarehouse.sistema import SmartWarehouse, prueba_sintetica
-from smartwarehouse.vision import cargar_imagen
-from smartwarehouse.optimizador import a_dict
+try:  # proyecto organizado en la carpeta smartwarehouse/
+    from smartwarehouse.sistema import SmartWarehouse, prueba_sintetica
+    from smartwarehouse.vision import cargar_imagen
+    from smartwarehouse.optimizador import a_dict
+except ImportError:  # todos los archivos en una sola carpeta
+    from sistema import SmartWarehouse, prueba_sintetica
+    from vision import cargar_imagen
+    from optimizador import a_dict
 
 app = FastAPI(title="SmartWarehouse AI", version="1.0")
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -24,7 +29,10 @@ estado = {"sw": SmartWarehouse()}
 
 @app.get("/", response_class=HTMLResponse)
 def panel():
-    with open(os.path.join(BASE, "static", "index.html"), encoding="utf-8") as f:
+    ruta = os.path.join(BASE, "static", "index.html")
+    if not os.path.exists(ruta):
+        ruta = os.path.join(BASE, "index.html")
+    with open(ruta, encoding="utf-8") as f:
         return f.read()
 
 

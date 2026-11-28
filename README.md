@@ -23,7 +23,7 @@ uvicorn app:app --reload
 ```
 Abre http://127.0.0.1:8000 en el navegador. Luego:
 1. **Entrenar**: usa el dataset sintético o sube un ZIP con una carpeta por categoría (`Bebidas/foto1.jpg`, `Lacteos/foto2.jpg`, ...).
-2. **Identificar**: sube una foto (hay 8 de ejemplo en `fotos_prueba/`), escribe la demanda semanal y pulsa *Clasificar*.
+2. **Identificar**: sube una foto (hay 8 de ejemplo: `PR01_...png` a `PR08_...png`), escribe la demanda semanal y pulsa *Clasificar*.
 3. **Optimizar**: pulsa *Optimizar ubicaciones* para ver la estantería antes y después.
 4. **Exportar**: descarga el resultado en CSV, Excel o JSON.
 
@@ -34,24 +34,28 @@ La documentación automática de la API está en http://127.0.0.1:8000/docs.
 ```bash
 python prueba_sintetica.py
 ```
-Guarda las gráficas y las tablas en `resultados/`.
+Guarda las gráficas y las tablas en la carpeta `resultados/`.
 
 ### 3. Tests automáticos (7)
 ```bash
 pytest -v
 ```
 
-## Estructura
+## Archivos
 | Archivo | Qué hace |
 |---|---|
-| `smartwarehouse/vision.py` | Segmentación del fondo, descriptores de color y forma, clasificador KNN |
-| `smartwarehouse/datos_sinteticos.py` | Genera fotos sintéticas de 5 categorías sobre fondo limpio |
-| `smartwarehouse/optimizador.py` | Estantería, matriz de costos, asignación húngara y línea base |
-| `smartwarehouse/sistema.py` | Une todo: entrenamiento, procesamiento, gráficas y exportación |
+| `vision.py` | Segmentación del fondo, descriptores de color y forma, clasificador KNN |
+| `datos_sinteticos.py` | Genera fotos sintéticas de 5 categorías sobre fondo limpio |
+| `optimizador.py` | Estantería, matriz de costos, asignación húngara y línea base |
+| `sistema.py` | Une todo: entrenamiento, procesamiento, gráficas y exportación |
 | `app.py` | Servidor FastAPI (API + panel) |
-| `static/index.html` | Panel de usuario |
+| `index.html` | Panel de usuario |
 | `prueba_sintetica.py` | Prueba completa con 8 objetos |
-| `tests/test_smartwarehouse.py` | 7 pruebas automáticas |
+| `test_smartwarehouse.py` | 7 pruebas automáticas |
+| `PR01...PR08 *.png` | Fotos de prueba para subir desde el panel |
+| `fig*.png`, `0*_*.png` | Figuras y capturas de los resultados |
+
+El código funciona tanto con todos los archivos en una sola carpeta como organizado en subcarpetas (`smartwarehouse/`, `static/`, `tests/`).
 
 ## Modelo de costo
 ```

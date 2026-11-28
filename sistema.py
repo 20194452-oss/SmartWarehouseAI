@@ -19,9 +19,14 @@ from PIL import Image
 from sklearn.model_selection import cross_val_predict, StratifiedKFold
 from sklearn.metrics import accuracy_score, confusion_matrix
 
-from .vision import segmentar, descriptores, tamano_producto, recortar, ClasificadorKNN
-from .datos_sinteticos import generar_dataset, generar_foto, CATEGORIAS
-from .optimizador import (Producto, crear_estanteria, comparar, a_dict, FACTOR_NIVEL)
+try:  # proyecto organizado en la carpeta smartwarehouse/
+    from .vision import segmentar, descriptores, tamano_producto, recortar, ClasificadorKNN
+    from .datos_sinteticos import generar_dataset, generar_foto, CATEGORIAS
+    from .optimizador import Producto, crear_estanteria, comparar, a_dict, FACTOR_NIVEL
+except ImportError:  # todos los archivos en una sola carpeta
+    from vision import segmentar, descriptores, tamano_producto, recortar, ClasificadorKNN
+    from datos_sinteticos import generar_dataset, generar_foto, CATEGORIAS
+    from optimizador import Producto, crear_estanteria, comparar, a_dict, FACTOR_NIVEL
 
 ZONAS = ["Bebidas", "Snacks", "Lacteos", "Limpieza", "Abarrotes", ""]
 
