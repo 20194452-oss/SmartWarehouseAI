@@ -1,0 +1,15 @@
+=== SmartWarehouse AI - prueba sintetica (8 objetos) ===
+Exactitud KNN (validacion cruzada, 100 fotos): 95.0%
+Objetos de prueba clasificados correctamente: 8/8
+  id         nombre categoria  confianza  tamano  demanda hueco_inicial hueco_sugerido
+PR01     Arroz 5 kg Abarrotes        1.0 mediano      6.0         M1-N1          M6-N2
+PR02      Lejia 4 L  Limpieza        1.0 mediano      9.0         M1-N3          M4-N2
+PR03      Leche 1 L   Lacteos        1.0 mediano     30.0         M2-N2          M2-N2
+PR04   Papas fritas    Snacks        1.0  grande     18.0         M3-N1          M3-N1
+PR05  Gaseosa 1.5 L   Bebidas        1.0 mediano     35.0         M2-N3          M1-N1
+PR06    Azucar 5 kg Abarrotes        1.0  grande     12.0         M4-N1          M5-N1
+PR07     Agua 2.5 L   Bebidas        1.0 pequeno     22.0         M3-N3          M1-N3
+PR08 Detergente 2 L  Limpieza        1.0 mediano      5.0         M4-N2          M4-N1
+Costo inicial (por orden de llegada): 880.12
+Costo con asignacion optima:          656.84
+Mejora:                               25.37 %

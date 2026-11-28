@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartWarehouse AI · Panel</title>
+<style>
+  :root{--verde:#1f8a5b;--verde2:#e7f4ee;--tinta:#1d2530;--gris:#6b7580;--borde:#dfe3e8;--fondo:#f5f7f9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--tinta)}
+  header{background:var(--tinta);color:#fff;padding:18px 32px;display:flex;align-items:center;gap:16px}
+  header .logo{width:38px;height:38px;border-radius:8px;background:var(--verde);display:grid;place-items:center;font-weight:700}
+  header h1{font-size:20px;margin:0}
+  header p{margin:2px 0 0;font-size:13px;color:#b9c2cc}
+  header .acciones{margin-left:auto;display:flex;gap:8px}
+  main{max-width:1180px;margin:24px auto;padding:0 20px;display:grid;gap:20px}
+  .pasos{display:flex;gap:8px;flex-wrap:wrap}
+  .paso{flex:1;min-width:170px;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--gris)}
+  .paso b{display:block;color:var(--tinta);font-size:14px}
+  .paso.ok{border-color:var(--verde);background:var(--verde2)}
+  .card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:20px 22px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .card .sub{font-size:13px;color:var(--gris);margin:0 0 14px}
+  .fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  button,.btn{background:var(--verde);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+  button.sec,.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--borde)}
+  button:disabled{opacity:.5;cursor:default}
+  input[type=number],input[type=text]{border:1px solid var(--borde);border-radius:8px;padding:8px 10px;font-size:14px;width:130px}
+  label{font-size:13px;color:var(--gris)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 14px}
+  .kpi{border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
+  .kpi span{font-size:12px;color:var(--gris)}
+  .kpi b{display:block;font-size:24px;margin-top:2px}
+  .kpi.verde b{color:var(--verde)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:850px){.dos{grid-template-columns:1fr}}
+  img.graf{width:100%;border:1px solid var(--borde);border-radius:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--borde);text-align:left}
+  th{background:#fafbfc;color:var(--gris);font-weight:600}
+  td input{width:70px;padding:4px 6px}
+  .chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:var(--verde2);color:var(--verde);font-weight:600}
+  .vistas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .vistas figure{margin:0;text-align:center;font-size:12px;color:var(--gris)}
+  .vistas img{width:100%;border-radius:8px;border:1px solid var(--borde)}
+  .galeria{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+  .galeria figure{margin:0;font-size:11px;text-align:center;color:var(--gris)}
+  .galeria img{width:100%;border-radius:6px;border:1px solid var(--borde)}
+  #msg{position:fixed;bottom:18px;right:18px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;display:none}
+  .vacio{color:var(--gris);font-size:13px;font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SW</div>
+  <div><h1>SmartWarehouse AI</h1><p>Ubicación inteligente de productos con visión artificial y asignación de costo mínimo</p></div>
+  <div class="acciones">
+    <button id="btnDemo">▶ Ejecutar prueba sintética (8 objetos)</button>
+    <button class="sec" id="btnReset">Reiniciar</button>
+  </div>
+</header>
+
+<main>
+  <div class="pasos">
+    <div class="paso" id="p1"><b>1. Entrenar</b>Fotos etiquetadas → KNN</div>
+    <div class="paso" id="p2"><b>2. Identificar</b>Segmentar y clasificar</div>
+    <div class="paso" id="p3"><b>3. Optimizar</b>Asignación de costo mínimo</div>
+    <div class="paso" id="p4"><b>4. Exportar</b>CSV · Excel · JSON</div>
+  </div>
+
+  <section class="card">
+    <h2>1. Entrenamiento del clasificador (KNN)</h2>
+    <p class="sub">Carga un ZIP con una carpeta por categoría (p. ej. <code>Bebidas/foto1.jpg</code>) o usa el dataset sintético incluido.</p>
+    <div class="fila">
+      <button id="btnEntrenar">Entrenar con dataset sintético</button>
+      <label>o ZIP propio: <input type="file" id="zip" accept=".zip"></label>
+      <button class="sec" id="btnZip">Entrenar con ZIP</button>
+    </div>
+    <div id="resEntrenar"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Identificar un producto por fotografía</h2>
+    <p class="sub">El sistema separa el objeto del fondo limpio, calcula sus descriptores visuales y predice la categoría y el tamaño.</p>
+    <div class="fila">
+      <input type="file" id="foto" accept="image/*">
+      <label>Nombre <input type="text" id="nombre" placeholder="opcional"></label>
+      <label>Demanda (pedidos/sem.) <input type="number" id="demanda" value="10" min="0"></label>
+      <button id="btnClasificar">Clasificar</button>
+    </div>
+    <div id="resClasificar"></div>
+  </section>
+
+  <section class="card">
+    <h2>Productos identificados</h2>
+    <p class="sub">Puedes ajustar la demanda antes de optimizar.</p>
+    <div id="tablaProductos"><p class="vacio">Aún no hay productos.</p></div>
+    <div id="galeria"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Sugerencia de ubicación en la estantería</h2>
+    <p class="sub">Costo = demanda × distancia al despacho × factor de nivel (+ penalización si el módulo es de otra categoría). Se resuelve con el algoritmo húngaro.</p>
+    <button id="btnOptimizar">Optimizar ubicaciones</button>
+    <div id="resOptimizar"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Exportar resultados</h2>
+    <div class="fila">
+      <a class="btn sec" href="/api/exportar/csv">Descargar CSV</a>
+      <a class="btn sec" href="/api/exportar/xlsx">Descargar Excel</a>
+      <a class="btn sec" href="/api/exportar/json">Descargar JSON</a>
+    </div>
+  </section>
+</main>
+<div id="msg"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const img64 = b => `data:image/png;base64,${b}`;
+function aviso(t){const m=$('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500)}
+async function api(url, opts={}){
+  const r = await fetch(url, opts);
+  const j = await r.json();
+  if(!r.ok){aviso(j.detail||'Error');throw j}
+  return j;
+}
+function marcar(n){for(let i=1;i<=n;i++)$('p'+i).classList.add('ok')}
+
+function pintarEntrenamiento(met, graf){
+  $('resEntrenar').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>Imágenes de entrenamiento</span><b>${met.n_imagenes}</b></div>
+      <div class="kpi"><span>Categorías</span><b>${met.categorias.length}</b></div>
+      <div class="kpi verde"><span>Exactitud (validación cruzada 5 particiones)</span><b>${(met.exactitud_cv*100).toFixed(1)} %</b></div>
+    </div>
+    <div class="dos"><img class="graf" src="${img64(graf.confusion)}">
+    <div><p class="sub">Categorías aprendidas:</p>${met.categorias.map(c=>`<span class="chip">${c}</span>`).join(' ')}</div></div>`;
+  marcar(1);
+}
+
+function pintarProductos(prods){
+  if(!prods.length){$('tablaProductos').innerHTML='<p class="vacio">Aún no hay productos.</p>';return}
+  $('tablaProductos').innerHTML = `<table><tr><th>ID</th><th>Nombre</th><th>Categoría (KNN)</th><th>Confianza</th><th>Tamaño</th><th>Demanda</th></tr>
+  ${prods.map(p=>`<tr><td>${p.id}</td><td>${p.nombre||'-'}</td><td><span class="chip">${p.categoria}</span></td>
+  <td>${(p.confianza*100).toFixed(0)} %</td><td>${p.tamano}</td>
+  <td><input type="number" value="${p.demanda}" onchange="cambiarDemanda('${p.id}',this.value)"></td></tr>`).join('')}</table>`;
+  if(prods.length) marcar(2);
+}
+async function cambiarDemanda(id,v){await api('/api/demanda',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,demanda:+v})});aviso('Demanda actualizada')}
+
+function pintarOptimizacion(d){
+  const r=d.resultado, g=d.graficas;
+  $('resOptimizar').innerHTML = `
+   <div class="kpis">
+     <div class="kpi"><span>Costo sin sistema (por llegada)</span><b>${r.costo_inicial.toFixed(0)}</b></div>
+     <div class="kpi"><span>Costo con SmartWarehouse AI</span><b>${r.costo_optimo.toFixed(0)}</b></div>
+     <div class="kpi verde"><span>Mejora</span><b>${r.mejora_pct.toFixed(2)} %</b></div>
+   </div>
+   <div class="dos"><img class="graf" src="${img64(g.antes)}"><img class="graf" src="${img64(g.despues)}"></div>
+   <div class="dos" style="margin-top:16px"><img class="graf" src="${img64(g.costos)}">
+   <table><tr><th>Producto</th><th>Categoría</th><th>Demanda</th><th>Hueco inicial</th><th>Hueco sugerido</th><th>Dist. (m)</th></tr>
+   ${d.tabla.map(t=>`<tr><td>${t.id} ${t.nombre||''}</td><td>${t.categoria}</td><td>${t.demanda}</td><td>${t.hueco_inicial}</td><td><b>${t.hueco_sugerido}</b></td><td>${t.distancia_m}</td></tr>`).join('')}</table></div>`;
+  marcar(4);
+}
+
+$('btnEntrenar').onclick = async()=>{const d=await api('/api/entrenar/sintetico',{method:'POST'});pintarEntrenamiento(d.metricas,d.graficas);pintarProductos([]);$('resOptimizar').innerHTML='';aviso('Modelo entrenado')};
+$('btnZip').onclick = async()=>{const f=$('zip').files[0];if(!f)return aviso('Elige un ZIP');const fd=new FormData();fd.append('archivo',f);const d=await api('/api/entrenar/zip',{method:'POST',body:fd});pintarEntrenamiento(d.metricas,d.graficas)};
+$('btnClasificar').onclick = async()=>{
+  const f=$('foto').files[0]; if(!f) return aviso('Elige una foto');
+  const fd=new FormData(); fd.append('archivo',f); fd.append('demanda',$('demanda').value); fd.append('nombre',$('nombre').value);
+  const d=await api('/api/clasificar',{method:'POST',body:fd});
+  $('resClasificar').innerHTML=`<p>Resultado: <span class="chip">${d.producto.categoria}</span> · confianza ${(d.producto.confianza*100).toFixed(0)} % · tamaño ${d.producto.tamano}</p>
+   <div class="vistas"><figure><img src="${img64(d.vistas.original)}">Foto original</figure><figure><img src="${img64(d.vistas.mascara)}">Máscara (segmentación)</figure><figure><img src="${img64(d.vistas.segmentado)}">Objeto sin fondo</figure></div>`;
+  const e=await api('/api/estado'); pintarProductos(e.productos);
+};
+$('btnOptimizar').onclick = async()=>{const d=await api('/api/optimizar',{method:'POST'});marcar(3);pintarOptimizacion(d)};
+$('btnReset').onclick = async()=>{await api('/api/reiniciar',{method:'POST'});location.reload()};
+$('btnDemo').onclick = async()=>{
+  $('btnDemo').disabled=true; $('btnDemo').textContent='Ejecutando...';
+  const d=await api('/api/demo',{method:'POST'});
+  pintarEntrenamiento(d.metricas,d.graficas);
+  pintarProductos(d.productos);
+  $('galeria').innerHTML=`<p class="sub" style="margin-top:14px">Fotos de prueba y segmentación (${d.aciertos}/${d.total} clasificados correctamente):</p>
+   <div class="galeria">${d.vistas.map((v,i)=>`<figure><img src="${img64(v.original)}"><img src="${img64(v.segmentado)}">${d.productos[i].id}</figure>`).join('')}</div>`;
+  marcar(3); pintarOptimizacion(d);
+  $('btnDemo').disabled=false; $('btnDemo').textContent='▶ Ejecutar prueba sintética (8 objetos)';
+};
+</script>
+</body>
+</html>

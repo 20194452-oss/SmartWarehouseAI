@@ -1,0 +1,9 @@
+﻿id,nombre,categoria,confianza,tamano,demanda,area_px,hueco_inicial,hueco_sugerido,distancia_m,nivel
+PR01,Arroz 5 kg,Abarrotes,1.0,mediano,6.0,14713,M1-N1,M6-N2,8.0,2
+PR02,Lejia 4 L,Limpieza,1.0,mediano,9.0,10372,M1-N3,M4-N2,5.6,2
+PR03,Leche 1 L,Lacteos,1.0,mediano,30.0,11450,M2-N2,M2-N2,3.2,2
+PR04,Papas fritas,Snacks,1.0,grande,18.0,31094,M3-N1,M3-N1,4.4,1
+PR05,Gaseosa 1.5 L,Bebidas,1.0,mediano,35.0,11034,M2-N3,M1-N1,2.0,1
+PR06,Azucar 5 kg,Abarrotes,1.0,grande,12.0,20883,M4-N1,M5-N1,6.8,1
+PR07,Agua 2.5 L,Bebidas,1.0,pequeno,22.0,7493,M3-N3,M1-N3,2.0,3
+PR08,Detergente 2 L,Limpieza,1.0,mediano,5.0,9212,M4-N2,M4-N1,5.6,1

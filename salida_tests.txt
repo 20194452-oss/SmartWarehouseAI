@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/SmartWarehouseAI
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 7 items
+
+tests/test_smartwarehouse.py::test_1_segmentacion_separa_objeto_del_fondo PASSED [ 14%]
+tests/test_smartwarehouse.py::test_2_descriptores_tamano_fijo_y_sin_nan PASSED [ 28%]
+tests/test_smartwarehouse.py::test_3_knn_clasifica_imagenes_nuevas PASSED [ 42%]
+tests/test_smartwarehouse.py::test_4_optimizador_respeta_tamano_y_no_repite_huecos PASSED [ 57%]
+tests/test_smartwarehouse.py::test_5_asignacion_optima_no_es_peor_que_otras PASSED [ 71%]
+tests/test_smartwarehouse.py::test_6_exportacion_genera_archivos PASSED  [ 85%]
+tests/test_smartwarehouse.py::test_7_api_demo_responde_y_mejora_el_costo PASSED [100%]
+
+============================== 7 passed in 7.83s ===============================

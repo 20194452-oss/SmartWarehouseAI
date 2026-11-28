@@ -1,0 +1,149 @@
+{
+  "metricas": {
+    "n_imagenes": 100,
+    "categorias": [
+      "Abarrotes",
+      "Bebidas",
+      "Lacteos",
+      "Limpieza",
+      "Snacks"
+    ],
+    "exactitud_cv": 0.95,
+    "matriz_confusion": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        18,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        17,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "productos": [
+    {
+      "id": "PR01",
+      "nombre": "Arroz 5 kg",
+      "categoria": "Abarrotes",
+      "confianza": 1.0,
+      "tamano": "mediano",
+      "demanda": 6.0,
+      "area_px": 14713
+    },
+    {
+      "id": "PR02",
+      "nombre": "Lejia 4 L",
+      "categoria": "Limpieza",
+      "confianza": 1.0,
+      "tamano": "mediano",
+      "demanda": 9.0,
+      "area_px": 10372
+    },
+    {
+      "id": "PR03",
+      "nombre": "Leche 1 L",
+      "categoria": "Lacteos",
+      "confianza": 1.0,
+      "tamano": "mediano",
+      "demanda": 30.0,
+      "area_px": 11450
+    },
+    {
+      "id": "PR04",
+      "nombre": "Papas fritas",
+      "categoria": "Snacks",
+      "confianza": 1.0,
+      "tamano": "grande",
+      "demanda": 18.0,
+      "area_px": 31094
+    },
+    {
+      "id": "PR05",
+      "nombre": "Gaseosa 1.5 L",
+      "categoria": "Bebidas",
+      "confianza": 1.0,
+      "tamano": "mediano",
+      "demanda": 35.0,
+      "area_px": 11034
+    },
+    {
+      "id": "PR06",
+      "nombre": "Azucar 5 kg",
+      "categoria": "Abarrotes",
+      "confianza": 1.0,
+      "tamano": "grande",
+      "demanda": 12.0,
+      "area_px": 20883
+    },
+    {
+      "id": "PR07",
+      "nombre": "Agua 2.5 L",
+      "categoria": "Bebidas",
+      "confianza": 1.0,
+      "tamano": "pequeno",
+      "demanda": 22.0,
+      "area_px": 7493
+    },
+    {
+      "id": "PR08",
+      "nombre": "Detergente 2 L",
+      "categoria": "Limpieza",
+      "confianza": 1.0,
+      "tamano": "mediano",
+      "demanda": 5.0,
+      "area_px": 9212
+    }
+  ],
+  "resultado": {
+    "asignacion_inicial": {
+      "PR01": "M1-N1",
+      "PR02": "M1-N3",
+      "PR03": "M2-N2",
+      "PR04": "M3-N1",
+      "PR05": "M2-N3",
+      "PR06": "M4-N1",
+      "PR07": "M3-N3",
+      "PR08": "M4-N2"
+    },
+    "asignacion_optima": {
+      "PR01": "M6-N2",
+      "PR02": "M4-N2",
+      "PR03": "M2-N2",
+      "PR04": "M3-N1",
+      "PR05": "M1-N1",
+      "PR06": "M5-N1",
+      "PR07": "M1-N3",
+      "PR08": "M4-N1"
+    },
+    "costo_inicial": 880.12,
+    "costo_optimo": 656.84,
+    "mejora_pct": 25.37
+  }
+}
